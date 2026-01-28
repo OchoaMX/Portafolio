@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Emmanuelle Ochoa Castillo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .cv-container {
+            display: flex;
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Sidebar izquierdo */
+        .sidebar {
+            width: 35%;
+            background: linear-gradient(180deg, #1a3a52 0%, #2d5a7b 100%);
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            border: 4px solid #5a9fc4;
+            object-fit: cover;
+            object-position: center top;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .profile-name {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .profile-title {
+            font-size: 13px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .sidebar-section {
+            margin-bottom: 22px;
+        }
+
+        .sidebar-title {
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #5a9fc4;
+            padding-bottom: 5px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .contact-item i {
+            width: 18px;
+            margin-right: 8px;
+            color: #7ab8d9;
+        }
+
+        .skills-category {
+            margin-bottom: 12px;
+        }
+
+        .skills-category-title {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: #7ab8d9;
+        }
+
+        .skills-list {
+            font-size: 12px;
+            opacity: 0.9;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        .certification-item {
+            font-size: 12px;
+            margin-bottom: 8px;
+            padding-left: 10px;
+            border-left: 2px solid #5a9fc4;
+            text-align: justify;
+        }
+
+        .methodology-item {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .info-item i {
+            width: 20px;
+            margin-right: 10px;
+            color: #7ab8d9;
+        }
+
+        /* Contenido principal */
+        .main-content {
+            width: 65%;
+            padding: 30px;
+            background: #ffffff;
+        }
+
+        .main-section {
+            margin-bottom: 22px;
+        }
+
+        .main-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a3a52;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #1a3a52;
+            padding-bottom: 5px;
+        }
+
+        .profile-text {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .education-item, .experience-item, .project-item {
+            margin-bottom: 15px;
+        }
+
+        .item-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .item-institution {
+            font-size: 13px;
+            color: #3d7a9e;
+            font-weight: 500;
+        }
+
+        .item-date {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .item-description {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        .item-list {
+            font-size: 12px;
+            color: #555;
+            padding-left: 15px;
+            margin-top: 5px;
+            text-align: justify;
+        }
+
+        .item-list li {
+            margin-bottom: 3px;
+            line-height: 1.4;
+            text-align: justify;
+        }
+
+        .materias-box {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 8px;
+        }
+
+        .materias-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .materias-text {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        .project-item {
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .project-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="profile-section">
+                <img src="img/foto-perfil.png" alt="Foto de Emmanuelle Ochoa Castillo" class="profile-photo">
+                <h1 class="profile-name">Emmanuelle<br>Ochoa Castillo</h1>
+                <p class="profile-title">Estudiante de Ingeniería en<br>Tecnologías de la Información</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h2 class="sidebar-title">CONTACTO</h2>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>(+52) 669 205 7864</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Emmanuelle.8a1@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-gitlab"></i>
+                    <span>GitLab Profile</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-mobile"></i></i>
+                    <span>Portafolio</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2 class="sidebar-title">INFORMACIÓN</h2>
+                <div class="info-item">
+                    <i class="fas fa-id-card"></i>
+                    <span>Licencia de conducir</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-car"></i>
+                    <span>Coche propio</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Disponibilidad de tiempo</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2 class="sidebar-title">HABILIDADES TÉCNICAS</h2>
+                <div class="skills-category">
+                    <div class="skills-category-title">Lenguajes de Programación</div>
+                    <div class="skills-list">Java, C, C#, Kotlin, JavaScript, Python</div>
+                </div>
+                <div class="skills-category">
+                    <div class="skills-category-title">Desarrollo Web</div>
+                    <div class="skills-list">HTML, CSS, NodeJS</div>
+                </div>
+                <div class="skills-category">
+                    <div class="skills-category-title">Bases de Datos</div>
+                    <div class="skills-list">MySQL, SQL Server, AWS RDS</div>
+                </div>
+                <div class="skills-category">
+                    <div class="skills-category-title">Herramientas</div>
+                    <div class="skills-list">Git, NetBeans, Eclipse, Visual Studio</div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2 class="sidebar-title">METODOLOGÍAS</h2>
+                <div class="methodology-item">MVC, Agile</div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2 class="sidebar-title">CERTIFICACIONES</h2>
+                <div class="certification-item">
+                    <strong>Cisco Networking Academy</strong><br>
+                    Networking Essentials, Routing & Switching (NetAcad)
+                </div>
+                <div class="certification-item">
+                    <strong>Cisco Networking Academy</strong><br>
+                    Cybersecurity Essentials
+                </div>
+                <div class="certification-item">
+                    <strong>Google Certificate</strong><br>
+                    Inteligencia Artificial y Productividad
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="main-section">
+                <h2 class="main-title">Perfil Profesional</h2>
+                <p class="profile-text">
+                    Estudiante de Ingeniería en Tecnologías de la Información con sólidos conocimientos en gestión de bases de datos, desarrollo backend y programación web/móvil. Apasionada por el desarrollo de software y con gran interés en aplicar mis habilidades en proyectos del mundo real. Experiencia trabajando con bases de datos relacionales, sistemas de control de versiones y metodologías de desarrollo modernas.
+                </p>
+            </div>
+
+            <div class="main-section">
+                <h2 class="main-title">Educación</h2>
+                <div class="education-item">
+                    <div class="item-title">Ingeniería en Tecnologías de la Información</div>
+                    <div class="item-institution">Universidad Politécnica de Sinaloa (UPSIN)</div>
+                    <div class="item-date">2021 – 2025 | Mazatlán, México</div>
+                    <div class="materias-box">
+                        <div class="materias-title">Materias Relevantes:</div>
+                        <div class="materias-text">
+                            Ingeniería de Software, Bases de Datos, Programación (Java, C#, Kotlin, Python), Sistemas Operativos, Desarrollo Web y Móvil, Seguridad Informática, Servicios en la Nube (AWS).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-section">
+                <h2 class="main-title">Experiencia Profesional</h2>
+                <div class="experience-item">
+                    <div class="item-title">Sistema de Control de Asistencia</div>
+                    <div class="item-institution">Universidad Politécnica de Sinaloa</div>
+                    <div class="item-date">2025</div>
+                    <p class="item-description">
+                        Desarrollé un sistema web completo para el control de asistencia estudiantil utilizando NodeJS, Express y MySQL. El sistema incluye gestión de alumnos, maestros, grupos, carreras y materias. Implementé autenticación de usuarios, panel administrativo y API REST para integración con aplicaciones móviles.
+                    </p>
+                </div>
+            </div>
+
+            <div class="main-section">
+                <h2 class="main-title">Proyectos Académicos y Personales</h2>
+                
+                <div class="project-item">
+                    <div class="item-title">Estadía Profesional – Proyecto de Migración de App</div>
+                    <div class="item-institution">Universidad Politécnica de Sinaloa</div>
+                    <div class="item-date">2023</div>
+                    <ul class="item-list">
+                        <li>Contribuí a la migración de una aplicación móvil de Java a Kotlin, mejorando la legibilidad y mantenibilidad del código.</li>
+                        <li>Apliqué control de versiones con GitLab para colaboración en equipo.</li>
+                        <li>Implementé pruebas y depuración para funcionalidades de aplicaciones móviles.</li>
+                    </ul>
+                </div>
+
+                <div class="project-item">
+                    <div class="item-title">Sistema de Punto de Venta – Taquería</div>
+                    <p class="item-description">
+                        Desarrollé un sistema POS completo utilizando C# y MySQL. Diseñé e implementé el esquema de base de datos desde cero. El sistema incluye consultas avanzadas para gestión de ventas y seguimiento de inventario en tiempo real.
+                    </p>
+                </div>
+
+                <div class="project-item">
+                    <div class="item-title">Sitio Web Tienda de Perfumes – Base de Datos AWS</div>
+                    <p class="item-description">
+                        Diseñé y desarrollé una aplicación web completa conectada a una base de datos MySQL hospedada en AWS. Implementé carga dinámica de catálogo de productos directamente desde la base de datos utilizando HTML, CSS, JavaScript y NodeJS.
+                    </p>
+                </div>
+
+                <div class="project-item">
+                    <div class="item-title">Otros Proyectos Universitarios</div>
+                    <p class="item-description">
+                        Desarrollo de aplicaciones CRUD en Java implementando el patrón MVC. Creación de sistema de gestión de inventario con C# y SQL Server. Realización de ejercicios prácticos de desarrollo web utilizando Firebase, AJAX y AWS EC2.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
